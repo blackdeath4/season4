@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Death - نظام التقديم للفاكشنات</title>
+    <link rel="icon" type="image/png" href="logo.png"> <!-- هذا السطر الجديد -->
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- خلفية الموقع -->
+    <div class="bg-overlay"></div>
+    <div class="particles"></div>
+    
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="Black Death Logo" onerror="this.src='https://via.placeholder.com/80x80/8b0000/ffffff?text=BD'">
+                <h1>Black Death</h1>
+            </div>
+            <div class="discord-link">
+                <a href="https://discord.gg/83gHRxwkVc" target="_blank">
+                    <i class="fab fa-discord"></i> سيرفر الديسكورد
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <main>
+        <div class="container">
+            <!-- بطاقات الفاكشنات -->
+            <section class="factions-section">
+                <h2>اختر الفاكشن للتقديم <i class="fas fa-shield-alt"></i></h2>
+                <div class="factions-grid" id="factionsGrid">
+                    <!-- الفاكشنات ستتم تعبئتها عبر JavaScript -->
+                </div>
+            </section>
+
+            <!-- نموذج التقديم -->
+            <section class="apply-section" id="applySection" style="display: none;">
+                <div class="apply-header">
+                    <button class="back-btn" id="backToFactions"><i class="fas fa-arrow-right"></i> العودة للفاكشنات</button>
+                    <h3>تقديم لفاكشن: <span id="selectedFactionName"></span></h3>
+                </div>
+                
+                <form id="applyForm">
+                    <!-- الحقول ستتم تعبئتها ديناميكياً حسب الفاكشن -->
+                    <div id="formFields"></div>
+                    
+                    <!-- حقل Discord ID للتحقق -->
+                    <div class="form-group">
+                        <label for="discordId"><i class="fab fa-discord"></i> الـ Discord ID الخاص بك <span class="required">*</span></label>
+                        <input type="text" id="discordId" name="discordId" placeholder="مثال: 123456789012345678" required>
+                        <small>معرف الديسكورد (ليس الإسم) - ستجده في إعدادات الديسكورد</small>
+                    </div>
+                    
+                    <!-- Checkbox الموافقة على القوانين -->
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeRules" required>
+                            <span class="checkmark"></span>
+                            أتعهد بالالتزام بجميع قوانين السيرفر والفاكشن، وأتحمل المسؤولية في حال المخالفة
+                        </label>
+                    </div>
+                    
+                    <!-- معلومات الجهاز (hidden) -->
+                    <input type="hidden" id="deviceInfo" name="deviceInfo">
+                    <input type="hidden" id="browserInfo" name="browserInfo">
+                    <input type="hidden" id="osInfo" name="osInfo">
+                    <input type="hidden" id="submissionDate" name="submissionDate">
+                    <input type="hidden" id="submissionTime" name="submissionTime">
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> إرسال التقديم
+                    </button>
+                </form>
+            </section>
+            
+            <!-- رسالة النتيجة -->
+            <div class="result-message" id="resultMessage" style="display: none;"></div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 Black Death MTA RP</p>
+            <div class="owners">
+                <span>الأونر: <strong>أوكا - الباشا</strong></span>
+                <span>مسؤول الفاكشنات: <strong>ابو محمد (عدي)</strong></span>
+                <span>مسؤول الإدارة: <strong>ابوزيد</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/factions.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/webhook.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
